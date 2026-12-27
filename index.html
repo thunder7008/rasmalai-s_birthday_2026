@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday! ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Thin horizontal scroll progress indicator -->
+  <div class="scroll-progress-bar" aria-hidden="true"><span id="scrollProgressFill"></span></div>
+
+  <!-- =====================================================
+       FULL-SCREEN ENLARGED LOOPING FLOWER BACKDROP
+       ===================================================== -->
+  <div class="fullbloom-backdrop" aria-hidden="true">
+    <canvas id="starlightCanvas" class="bg-canvas starlight-bg"></canvas>
+    <canvas id="studioCanvas" class="bg-canvas flower-bg bg-layer-active"></canvas>
+    <canvas id="hdFlowerCanvas" class="bg-canvas flower-bg"></canvas>
+    <canvas id="lycorisCanvas" class="bg-canvas flower-bg"></canvas>
+    <canvas id="silkCanvas" class="bg-canvas flower-bg"></canvas>
+    <div class="bg-scrim"></div>
+    <canvas id="fallingPetalsCanvas" class="bg-canvas falling-petals-bg"></canvas>
+  </div>
+
+  <!-- Passcode Screen + Swirling Rainbow Floral Curtain Reveal -->
+  <div class="passcode-curtain" id="envelopeCurtain" role="dialog" aria-label="Enter passcode to unlock scrapbook">
+    <div class="passcode-ui" id="passcodeUi">
+      <div class="pc-heart" aria-hidden="true">
+        <svg viewBox="0 0 64 58" width="46" height="42">
+          <path d="M32 54 C26 48 4 33 4 17.5 C4 9 10.6 3 18.8 3 C24.2 3 29 5.8 32 10.2 C35 5.8 39.8 3 45.2 3 C53.4 3 60 9 60 17.5 C60 33 38 48 32 54 Z" fill="#e63956" />
+        </svg>
+      </div>
+      <div class="pc-dots" id="pcDots" aria-label="Passcode progress">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="pc-keypad" id="pcKeypad">
+        <button type="button" class="pc-key" data-key="1">1</button>
+        <button type="button" class="pc-key" data-key="2">2</button>
+        <button type="button" class="pc-key" data-key="3">3</button>
+        <button type="button" class="pc-key" data-key="4">4</button>
+        <button type="button" class="pc-key" data-key="5">5</button>
+        <button type="button" class="pc-key" data-key="6">6</button>
+        <button type="button" class="pc-key" data-key="7">7</button>
+        <button type="button" class="pc-key" data-key="8">8</button>
+        <button type="button" class="pc-key" data-key="9">9</button>
+        <button type="button" class="pc-key pc-key-fn" data-key="C" aria-label="Clear">C</button>
+        <button type="button" class="pc-key" data-key="0">0</button>
+        <button type="button" class="pc-key pc-key-fn" data-key="DEL" aria-label="Backspace">⌫</button>
+      </div>
+      <p class="pc-hint" id="pcHint">Enter any 6 digits to open</p>
+      <button type="button" class="pc-skip" id="skipCurtainBtn"></button>
+    </div>
+
+    <!-- Floral wreath / wall split into two parting curtains -->
+    <div class="flower-curtain-half curtain-left" id="curtainLeft">
+      <canvas id="curtainLeftCanvas"></canvas>
+    </div>
+    <div class="flower-curtain-half curtain-right" id="curtainRight">
+      <canvas id="curtainRightCanvas"></canvas>
+    </div>
+  </div>
+
+  <!-- Minimal top chapter jump rail -->
+  <nav class="chapter-rail" aria-label="Scrapbook panels">
+    <a href="#hero" data-panel="hero">Intro</a>
+    <a href="#gallery" data-panel="gallery">Memories</a>
+    <a href="#cards-postcard" data-panel="cards-postcard">Postcard</a>
+    <a href="#finale" data-panel="finale">Forever</a>
+  </nav>
+
+  <!-- =====================================================
+       HORIZONTAL SCROLLING SCRAPBOOK TRACK
+       ===================================================== -->
+  <main class="h-viewport" id="hViewport">
+    <div class="h-track" id="hTrack">
+
+      <!-- Full-width horizontal organic vine layer weaving across all panels -->
+      <div class="vine-layer" id="vineLayer" aria-hidden="true">
+        <svg class="vine-svg" id="vineSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="hanging-bouquets" id="hangingBouquets"></div>
+      </div>
+
+      <!-- PANEL 1: HERO — "happy / birthday" & CD Jewel Case -->
+      <section class="panel panel-hero" id="hero">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="heroTitle" aria-label="Happy Birthday">
+              <span class="title-line" id="titleLine1"></span>
+              <span class="title-line" id="titleLine2"></span>
+            </h1>
+            <p class="hero-tagline">many many happy returns of the day, <em> rasmalai</em></p>
+            <div class="scroll-cue">scroll sideways →</div>
+          </div>
+
+          <div class="cd-collage">
+            <div class="jewel-case" id="jewelCase">
+              <div class="case-hinge hinge-left"></div>
+              <div class="case-clasp clasp-top-l"></div>
+              <div class="case-clasp clasp-top-r"></div>
+              <div class="case-clasp clasp-bot-l"></div>
+              <div class="case-clasp clasp-bot-r"></div>
+
+              <button class="case-art-slot photo-slot" data-slot="cd-cover" aria-label="Change CD cover artwork" title="Click to upload CD cover photo">
+                <div class="slot-img" id="slot-cd-cover"></div>
+                <div class="case-gloss"></div>
+              </button>
+
+              <svg class="top-star-sticker" viewBox="0 0 80 80" aria-hidden="true">
+                <defs>
+                  <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff8dc" stop-opacity="1" />
+                    <stop offset="38%" stop-color="#ffdfa0" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#ffb85c" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="40" cy="40" r="36" fill="url(#starGlow)" />
+                <path d="M40 6 C42 28 52 38 74 40 C52 42 42 52 40 74 C38 52 28 42 6 40 C28 38 38 28 40 6 Z" fill="#fffdf2" />
+                <path d="M40 16 C41.2 31 49 38.8 64 40 C49 41.2 41.2 49 40 64 C38.8 49 31 41.2 16 40 C31 38.8 38.8 31 40 16 Z" fill="#ffe7b5" opacity="0.65" />
+              </svg>
+            </div>
+
+            <div class="mini-polaroids">
+              <button class="mini-pol mp-back photo-slot" data-slot="mini-1" title="Click to replace Polaroid 1">
+                <div class="mp-img slot-img" id="slot-mini-1"></div>
+              </button>
+              <button class="mini-pol mp-front photo-slot" data-slot="mini-2" title="Click to replace Polaroid 2">
+                <div class="mp-img slot-img" id="slot-mini-2"></div>
+              </button>
+            </div>
+
+            <div class="sony-cd" id="sonyCd" role="img" aria-label="Stickered Sony CD-R 700MB disc">
+              <div class="cd-base-irid"></div>
+              <div class="cd-disc-photo" id="slot-cd-disc"></div>
+              <div class="cd-sheen"></div>
+              <div class="cd-ring-inner"></div>
+              <div class="cd-hole"></div>
+
+              <div class="cd-label-sony">
+                <span class="sony-brand">SONY</span>
+                <span class="sony-type">CD-R</span>
+              </div>
+              <div class="cd-label-cap">700<span>MB</span></div>
+              <div class="cd-label-meta">80MIN · 1–48X</div>
+
+              <svg class="cd-sticker stk-flower-red" viewBox="0 0 40 40" aria-hidden="true">
+                <g fill="#f25774">
+                  <circle cx="20" cy="11" r="6.2" /><circle cx="28.5" cy="17.2" r="6.2" />
+                  <circle cx="25.2" cy="27.2" r="6.2" /><circle cx="14.8" cy="27.2" r="6.2" />
+                  <circle cx="11.5" cy="17.2" r="6.2" />
+                </g>
+                <circle cx="20" cy="20" r="4.6" fill="#ffd94a" />
+              </svg>
+              <svg class="cd-sticker stk-star-orange" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M20 4l4.6 9.8 10.7 1.3-7.9 7.4 2.1 10.6L20 27.9 10.5 33.1l2.1-10.6-7.9-7.4 10.7-1.3z" fill="#ff9f38" stroke="#e07419" stroke-width="1" />
+              </svg>
+              <svg class="cd-sticker stk-smile" viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="15" fill="#ffe156" stroke="#cfa41c" stroke-width="1.2" />
+                <circle cx="15" cy="16" r="2" fill="#2c241b" /><circle cx="25" cy="16" r="2" fill="#2c241b" />
+                <path d="M13 23.5c2 4.2 12 4.2 14 0" fill="none" stroke="#2c241b" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <svg class="cd-sticker stk-heart-blue" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M20 33C17 30 6 22 6 14.5 6 10 9.6 6.5 14 6.5c2.6 0 4.8 1.2 6 3.1 1.2-1.9 3.4-3.1 6-3.1 4.4 0 8 3.5 8 8C34 22 23 30 20 33z" fill="#5da9e9" />
+              </svg>
+              <svg class="cd-sticker stk-flower-pink" viewBox="0 0 40 40" aria-hidden="true">
+                <g fill="#f7a8c4">
+                  <circle cx="20" cy="11" r="6" /><circle cx="28" cy="17" r="6" />
+                  <circle cx="25" cy="27" r="6" /><circle cx="15" cy="27" r="6" />
+                  <circle cx="12" cy="17" r="6" />
+                </g>
+                <circle cx="20" cy="20" r="4.5" fill="#fff1a6" />
+              </svg>
+              <span class="cd-doodle-a">G</span>
+              <span class="cd-sticker-date">14 Oct 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: NUMBERED 5x3 PHOTO GRID (all 15 memory photos) -->
+      <section class="panel panel-gallery" id="gallery">
+        <div class="chapter-head">
+          
+          <h2 class="chapter-title">Moments worth <em>keeping forever</em></h2>
+        </div>
+
+        <div class="photo-grid photo-grid-5">
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-1" title="View memory (1)"><div class="slot-img" id="slot-grid-1"></div></button><figcaption>(1)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-2" title="View memory (2)"><div class="slot-img" id="slot-grid-2"></div></button><figcaption>(2)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-3" title="View memory (3)"><div class="slot-img" id="slot-grid-3"></div></button><figcaption>(3)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-4" title="View memory (4)"><div class="slot-img" id="slot-grid-4"></div></button><figcaption>(4)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-5" title="View memory (5)"><div class="slot-img" id="slot-grid-5"></div></button><figcaption>(5)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-6" title="View memory (6)"><div class="slot-img" id="slot-grid-6"></div></button><figcaption>(6)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-7" title="View memory (7)"><div class="slot-img" id="slot-grid-7"></div></button><figcaption>(7)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-8" title="View memory (8)"><div class="slot-img" id="slot-grid-8"></div></button><figcaption>(8)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-9" title="View memory (9)"><div class="slot-img" id="slot-grid-9"></div></button><figcaption>(9)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-10" title="View memory (10)"><div class="slot-img" id="slot-grid-10"></div></button><figcaption>(10)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-11" title="View memory (11)"><div class="slot-img" id="slot-grid-11"></div></button><figcaption>(11)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-12" title="View memory (12)"><div class="slot-img" id="slot-grid-12"></div></button><figcaption>(12)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-13" title="View memory (13)"><div class="slot-img" id="slot-grid-13"></div></button><figcaption>(13)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-14" title="View memory (14)"><div class="slot-img" id="slot-grid-14"></div></button><figcaption>(14)</figcaption></figure>
+          <figure class="grid-item"><button class="grid-photo photo-slot" data-slot="grid-15" title="View memory (15)"><div class="slot-img" id="slot-grid-15"></div></button><figcaption>(15)</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- PANEL 3: VINTAGE POSTCARD -->
+      <section class="panel panel-card" id="cards-postcard">
+        <div class="chapter-head">
+       
+          <h2 class="chapter-title">A note <em>in bloom</em></h2>
+        </div>
+
+        <div class="cream-card postcard-card">
+          <div class="postcard-header">
+            <span class="pc-mark">✦</span>
+            <span class="pc-title">POSTCARD</span>
+            <span class="pc-mark">✦</span>
+          </div>
+          <div class="postcard-corner pc-stamp" aria-hidden="true">
+            <span>DEC</span>
+            <strong>28</strong>
+          </div>
+          <div class="postcard-rule"></div>
+          <p class="postcard-quote" id="postcardQuote" contenteditable="true" spellcheck="false">Happy Birthday Mrs. Bhardwaj…
+Many many happy returns of the day soniye, may rabba ji always keep you divinely protected.
+
+Thank you so much for existing in the same universe as me, I feel so blessed to be loved by you. I don't think there can be any universe where I'll be able to live without you.
+
+You make me feel alive again, even when I didn't want to, I can't thank you enough in this life, so please find me in every life, every timeline, and everytime I will love you even more. I want to be yours and yours only.
+
+Thank you for everything...</p>
+          <div class="postcard-lines" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="postcard-footer">WITH ALL MY LOVE</div>
+        </div>
+      </section>
+
+      <!-- PANEL 5: FINAL BIRTHDAY MESSAGE & POLAROID -->
+      <section class="panel panel-finale" id="finale">
+        <div class="finale-inner">
+          <div class="finale-polaroid-wrap">
+            <button class="finale-polaroid photo-slot" data-slot="final" title="Click to replace final Polaroid photo">
+              <div class="finale-img slot-img" id="slot-final"></div>
+            </button>
+
+            <svg class="tulip-bouquet" viewBox="0 0 210 250" aria-hidden="true">
+              <defs>
+                <linearGradient id="kraftPaper" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#c89e74" />
+                  <stop offset="55%" stop-color="#ad8056" />
+                  <stop offset="100%" stop-color="#8b623d" />
+                </linearGradient>
+                <linearGradient id="kraftLight" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d8b28c" />
+                  <stop offset="100%" stop-color="#b88b61" />
+                </linearGradient>
+                <linearGradient id="tulipPink1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7b7c8" /><stop offset="100%" stop-color="#d96c8e" />
+                </linearGradient>
+                <linearGradient id="tulipPink2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fbe0e7" /><stop offset="100%" stop-color="#e88ea8" />
+                </linearGradient>
+                <linearGradient id="tulipPink3" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ee8ea9" /><stop offset="100%" stop-color="#c44e73" />
+                </linearGradient>
+                <filter id="bouquetShadow" x="-20%" y="-15%" width="145%" height="145%">
+                  <feDropShadow dx="2" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.55" />
+                </filter>
+              </defs>
+              <g filter="url(#bouquetShadow)">
+                <polygon points="48,112 162,92 140,224 98,236" fill="#9c724b" />
+                <g stroke="#517a48" stroke-width="5" stroke-linecap="round">
+                  <path d="M108 168 L62 66" /><path d="M110 172 L86 48" /><path d="M112 172 L114 42" />
+                  <path d="M114 172 L138 56" /><path d="M116 172 L158 76" /><path d="M110 174 L76 92" />
+                  <path d="M115 174 L134 94" /><path d="M112 174 L102 82" />
+                </g>
+                <path d="M98 158 C70 128 52 98 54 68 C72 86 88 118 106 150 Z" fill="#638e55" />
+                <path d="M122 156 C148 124 172 100 174 72 C154 88 134 116 116 148 Z" fill="#4f7844" />
+                <path d="M104 148 C94 110 92 78 96 58 C108 82 114 112 112 148 Z" fill="#729d63" />
+                <g transform="translate(62,64) rotate(-22)"><path d="M-13 6 C-16 -12 -9 -24 -2 -26 C2 -16 4 -6 0 10 Z" fill="url(#tulipPink1)"/><path d="M13 6 C16 -12 9 -24 2 -26 C-2 -16 -4 -6 0 10 Z" fill="url(#tulipPink3)"/><ellipse cx="0" cy="-6" rx="8.5" ry="16" fill="url(#tulipPink2)"/></g>
+                <g transform="translate(88,46) rotate(-10)"><path d="M-13 6 C-17 -13 -10 -25 -2 -27 C2 -16 4 -5 0 11 Z" fill="url(#tulipPink3)"/><path d="M13 6 C17 -13 10 -25 2 -27 C-2 -16 -4 -5 0 11 Z" fill="url(#tulipPink1)"/><ellipse cx="0" cy="-6" rx="9" ry="17" fill="url(#tulipPink2)"/></g>
+                <g transform="translate(116,42) rotate(5)"><path d="M-14 6 C-18 -14 -10 -26 -2 -28 C3 -16 4 -6 0 11 Z" fill="url(#tulipPink1)"/><path d="M14 6 C18 -14 10 -26 2 -28 C-3 -16 -4 -6 0 11 Z" fill="url(#tulipPink3)"/><ellipse cx="0" cy="-7" rx="9" ry="18" fill="url(#tulipPink2)"/></g>
+                <g transform="translate(142,58) rotate(22)"><path d="M-13 6 C-16 -12 -9 -24 -2 -26 C2 -16 4 -6 0 10 Z" fill="url(#tulipPink2)"/><path d="M13 6 C16 -12 9 -24 2 -26 C-2 -16 -4 -6 0 10 Z" fill="url(#tulipPink3)"/><ellipse cx="0" cy="-6" rx="8.5" ry="16" fill="url(#tulipPink1)"/></g>
+                <g transform="translate(158,82) rotate(32)"><path d="M-12 6 C-15 -11 -8 -22 -2 -24 C2 -14 4 -4 0 10 Z" fill="url(#tulipPink3)"/><path d="M12 6 C15 -11 8 -22 2 -24 C-2 -14 -4 -4 0 10 Z" fill="url(#tulipPink1)"/><ellipse cx="0" cy="-5" rx="8" ry="15" fill="url(#tulipPink2)"/></g>
+                <g transform="translate(76,94) rotate(-18)"><path d="M-13 6 C-16 -11 -9 -23 -2 -25 C2 -15 4 -5 0 10 Z" fill="url(#tulipPink2)"/><path d="M13 6 C16 -11 9 -23 2 -25 C-2 -15 -4 -5 0 10 Z" fill="url(#tulipPink3)"/><ellipse cx="0" cy="-5" rx="8.5" ry="15.5" fill="url(#tulipPink1)"/></g>
+                <g transform="translate(106,86) rotate(-4)"><path d="M-14 7 C-17 -12 -10 -24 -2 -26 C2 -15 4 -5 0 11 Z" fill="url(#tulipPink1)"/><path d="M14 7 C17 -12 10 -24 2 -26 C-2 -15 -4 -5 0 11 Z" fill="url(#tulipPink3)"/><ellipse cx="0" cy="-6" rx="9" ry="16.5" fill="url(#tulipPink2)"/></g>
+                <g transform="translate(134,98) rotate(16)"><path d="M-13 6 C-16 -11 -9 -22 -2 -24 C2 -14 4 -5 0 10 Z" fill="url(#tulipPink1)"/><path d="M13 6 C16 -11 9 -22 2 -24 C-2 -14 -4 -5 0 10 Z" fill="url(#tulipPink2)"/><ellipse cx="0" cy="-5" rx="8.5" ry="15" fill="url(#tulipPink3)"/></g>
+                <path d="M40 124 L112 152 L170 114 L154 202 L124 240 L92 238 L66 196 Z" fill="url(#kraftPaper)" />
+                <path d="M40 124 L112 152 L100 238 L66 196 Z" fill="url(#kraftLight)" opacity="0.7" />
+                <path d="M112 152 L114 238" stroke="#7c5634" stroke-width="1.2" opacity="0.45" />
+                <path d="M78 186 Q116 194 148 182" fill="none" stroke="#efe3cf" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M80 192 Q116 200 146 188" fill="none" stroke="#e4d2b4" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M114 192 C100 180 94 194 114 192 C128 180 134 194 114 192" fill="none" stroke="#efe3cf" stroke-width="2.6" />
+                <path d="M114 192 L104 214 M114 192 L128 210" stroke="#e8d6b8" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="finale-text-col">
+            <p class="finale-message" id="finaleMessage" contenteditable="true" spellcheck="false">Happy Birthday, my love. You make my world brighter just by being in it. I'm so lucky to have you, always and forever.</p>
+            <div class="finale-actions">
+              <button class="stage-chip" id="reopenEnvelopeBtn">Replay intro ✦</button>
+              <button class="stage-chip" id="backToStartBtn">← Back to start</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Floating Full-Bloom Background Flower Selector Pill (bottom-center) -->
+  <div class="bloom-dock" role="tablist" aria-label="Looping background flower">
+    <span class="dock-live-dot" title="Looping live in background"></span>
+    <button class="bouquet-pill active" data-bouquet="lily" role="tab">Lily</button>
+    <button class="bouquet-pill" data-bouquet="rose" role="tab">Rose</button>
+    <button class="bouquet-pill" data-bouquet="spider-lily" role="tab">Spider Lily</button>
+    <button class="bouquet-pill" data-bouquet="sunflower" role="tab">Sunflower</button>
+    <button class="bouquet-pill" data-bouquet="lavender" role="tab">Lavender</button>
+    <button class="bouquet-pill" data-bouquet="hydrangea" role="tab">Hydrangea</button>
+    <button class="bouquet-pill" data-bouquet="mixed" role="tab">Mixed</button>
+    <button class="bouquet-pill" data-bouquet="lycoris" role="tab">Lycoris</button>
+    <button class="bouquet-pill" data-bouquet="stargazer" role="tab">Stargazer</button>
+    <button class="bouquet-pill" data-bouquet="silk" role="tab">Silk Peonies</button>
+    <button class="bouquet-pill" data-bouquet="mist" role="tab">Mist Lilies</button>
+    <button class="bouquet-pill" data-bouquet="lotus" role="tab">Water Lotus</button>
+    <button class="dock-mini-btn dock-toggle active" id="hdWebBtn" title="Toggle connecting web filaments">Web</button>
+    <button class="dock-mini-btn dock-toggle active" id="hdFuzzBtn" title="Toggle silky edge fuzz hairs">Fuzz</button>
+    <button class="dock-mini-btn" id="bgLoopBtn" title="Auto-cycle background blooms">Loop: On</button>
+    <button class="dock-mini-btn" id="bgReplayBtn" title="Replay current bloom">↻</button>
+  </div>
+
+  <!-- Minimal corner utility pill -->
+  <div class="utility-pill" id="utilityPill">
+    <button class="util-btn" id="musicBtn" title="Play dreamy ambient music">
+      <span>♪</span>
+      <span class="util-label" id="musicLabel">Music</span>
+    </button>
+    <label class="util-btn" title="Upload your own song">
+      <input type="file" id="songInput" accept="audio/*" hidden />
+      <span>↑</span>
+    </label>
+    <button class="util-btn" id="bulkUploadBtn" title="Upload multiple photos to fill the 3×3 grid">Fill Grid</button>
+  </div>
+
+  <input type="file" id="slotFileInput" accept="image/*" hidden />
+  <input type="file" id="bulkFileInput" accept="image/*" multiple hidden />
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
+    <img class="lightbox-img" id="lightboxImg" alt="Memory photo" />
+  </div>
+
+  <div class="toast" id="toast">Scroll sideways (or mouse wheel) · Click any photo to view</div>
+
+  <script src="artworks.js"></script>
+  <script src="passcode-intro.js"></script>
+  <script src="bouquet-studio.js"></script>
+  <script src="webgl-flowers-hd.js"></script>
+  <script src="lycoris-webgl.js"></script>
+  <script src="silk-peonies.js"></script>
+  <script src="vine-system.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
