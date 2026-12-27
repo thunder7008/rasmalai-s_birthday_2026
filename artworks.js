@@ -27,6 +27,6 @@
 
     // Final Polaroid (Forever) — remaining photo from ../birthday/
     // (Note: ../birthday/IMG-20261212-WA0276.jpg was previously used in the removed "Then" section.)
-    "final":     'url("../birthday/IMG_20261213_115120.jpg")'
+    "final":     'url("birthday/IMG_20261213_115120.jpg")'
   };
 })();
